@@ -432,7 +432,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 17c923604bf174ee0bc2977dc3091436, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0eb817716ffcd4e99a4948fcabf6d6f0, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.514
   m_Pitch: 1
@@ -970,7 +970,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2502958098987680125, guid: eaba4e53310e647a49b242bf0c08b402, type: 3}
+  m_Sprite: {fileID: 5010789220982742609, guid: ebfd0ae62ac5d41e892486e36402ecd8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
