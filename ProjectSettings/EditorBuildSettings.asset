@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScreen.unity
     guid: ffa668f393ab5409da8a7981bff4a607
   - enabled: 1
+    path: Assets/Scenes/LevelScene.unity
+    guid: 9952da670cf294789a9f1a4c8245d58d
+  - enabled: 1
     path: Assets/Scenes/FillerScene.unity
     guid: accd7f6348d224b1f9f6ab949f5bdae9
   - enabled: 1
