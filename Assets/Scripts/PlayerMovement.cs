@@ -5,12 +5,19 @@ public class PlayerMovement : MonoBehaviour
 {
     private InputSystem_Actions controls;
 	private Rigidbody2D rb;
-	private InputAction moveAction;
 	private Vector2 moveInput;
+	private SpriteRenderer sr;
+	[SerializeField] private Transform groundCheckPoint;
+    [SerializeField] private LayerMask groundLayer;
+	[SerializeField] private int stage = 0;
+
+	private Animator anim;
 	private float jumpForce = 6f;
 	private float moveSpeed = 6f;
+	private bool isFacingRight = true;
 	private void Awake()
 	{
+		anim = GetComponent<Animator>();
 		rb = GetComponent<Rigidbody2D>();
 		controls = new InputSystem_Actions();
 	}
@@ -32,12 +39,41 @@ public class PlayerMovement : MonoBehaviour
 	{
 		moveInput = context.ReadValue<Vector2>();
 	}
+	private bool IsGrounded()
+	{
+		return Physics2D.OverlapCircle(groundCheckPoint.position, 0.25f, groundLayer);
+	}
 	private void OnJump(InputAction.CallbackContext context)
 	{
-		Debug.Log("I jumped!");
+		if (IsGrounded())
+		{
+			rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+		}
 	}
 	private void FixedUpdate()
 	{
-		rb.linearVelocity = moveInput * moveSpeed;
+		if (IsGrounded())
+		{
+			if (moveInput.x != 0)
+			{
+				anim.SetBool("isRunning", true);
+			} else
+			{
+				anim.SetBool("isRunning", false);
+			}
+		}
+		anim.SetBool("isJumping", !IsGrounded());
+		rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+		if ((moveInput.x < 0 && isFacingRight) || (moveInput.x > 0 && !isFacingRight))
+		{
+			Flip();
+		}
+	}
+	public void Flip()
+	{
+		isFacingRight = !isFacingRight;
+		Vector3 localScale = transform.localScale;
+		localScale.x *= -1f;
+		transform.localScale = localScale;
 	}
 }
