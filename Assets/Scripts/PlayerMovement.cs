@@ -6,11 +6,11 @@ public class PlayerMovement : MonoBehaviour
     private InputSystem_Actions controls;
 	private Rigidbody2D rb;
 	private Vector2 moveInput;
-	private SpriteRenderer sr;
 	[SerializeField] private Transform groundCheckPoint;
     [SerializeField] private LayerMask groundLayer;
 	[SerializeField] private int stage = 0;
-
+	[SerializeField] private ProgressBar pb;
+	[SerializeField] private LevelManager lm;
 	private Animator anim;
 	private float jumpForce = 6f;
 	private float moveSpeed = 6f;
@@ -48,6 +48,7 @@ public class PlayerMovement : MonoBehaviour
 		if (IsGrounded())
 		{
 			rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+			lm.UpdateIncrement(2);
 		}
 	}
 	private void FixedUpdate()
