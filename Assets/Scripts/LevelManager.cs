@@ -18,7 +18,6 @@ public class LevelManager : MonoBehaviour
 			pb.UpdateProgress(pb_increment);
 			if (pb.GetProgress() >= 1)
 			{
-				Debug.Log("Poop Meter Full!");
 				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 			}
 		}

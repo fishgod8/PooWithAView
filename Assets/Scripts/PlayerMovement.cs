@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.RenderGraphModule;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -14,8 +15,8 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField] private LevelManager lm;
 	[SerializeField] private SoundEffectScript se;
 	private Animator anim;
-	private float jumpForce = 6f;
-	private float moveSpeed = 6f;
+	public float jumpForce {get; set;} = 10f;
+	public float moveSpeed {get; set;} = 6f;
 	private bool isFacingRight = true;
 	private void Awake()
 	{
@@ -56,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
 	}
 	private void FixedUpdate()
 	{
+		// Running Movement
 		if (IsGrounded())
 		{
 			if (moveInput.x != 0)
@@ -68,10 +70,29 @@ public class PlayerMovement : MonoBehaviour
 		}
 		anim.SetBool("isJumping", !IsGrounded());
 		rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+		// Facing Direction
 		if ((moveInput.x < 0 && isFacingRight) || (moveInput.x > 0 && !isFacingRight))
 		{
 			Flip();
 		}
+		// Poop Meter Stage Increase
+		float curr_progress = pb.GetProgress();
+		bool changed = false;
+		int old_stage = stage;
+		if (curr_progress < 0.33f)
+		{
+			stage = 0;
+			changed = stage == old_stage ? false : true;
+		} else if (curr_progress >= 0.33f && curr_progress < 0.66f)
+		{
+			stage = 1;
+			changed = stage == old_stage ? false : true;
+		} else
+		{
+			stage = 2;
+			changed = stage == old_stage ? false : true;
+		}
+		if (changed) anim.SetInteger("stageNum", stage);
 	}
 	public void Flip()
 	{
