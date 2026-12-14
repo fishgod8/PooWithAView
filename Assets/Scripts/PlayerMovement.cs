@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField] private int stage = 0;
 	[SerializeField] private ProgressBar pb;
 	[SerializeField] private LevelManager lm;
+	[SerializeField] private SoundEffectScript se;
 	private Animator anim;
 	private float jumpForce = 6f;
 	private float moveSpeed = 6f;
@@ -49,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
 		{
 			rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
 			lm.UpdateIncrement(2);
+			se.PlayFartSound();
 		}
 	}
 	private void FixedUpdate()

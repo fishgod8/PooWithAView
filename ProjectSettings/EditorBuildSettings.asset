@@ -12,10 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/LevelScene.unity
     guid: 9952da670cf294789a9f1a4c8245d58d
   - enabled: 1
-    path: Assets/Scenes/FillerScene.unity
-    guid: accd7f6348d224b1f9f6ab949f5bdae9
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/GameOver.unity
+    guid: 25a464f7f2722467c8f76aa8c3f790cd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
