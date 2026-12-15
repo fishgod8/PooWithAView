@@ -1,7 +1,7 @@
-using UnityEditor;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.RenderGraphModule;
+using UnityEngine.InputSystem.Interactions;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -19,6 +19,11 @@ public class PlayerMovement : MonoBehaviour
 	public float jumpForce {get; set;} = 9f;
 	public float moveSpeed {get; set;} = 6f;
 	public float increment {get; set;} = 0.000001f;
+	private float knockBackDuration = 0.25f;
+	private float knockBackTimer = 0f;
+	private float slowedMoveSpeed = 1f;
+	private float slowedTimer = 0f;
+	private float slowedDuration = 3f;
 	private bool isFacingRight = true;
 	private void Awake()
 	{
@@ -59,6 +64,12 @@ public class PlayerMovement : MonoBehaviour
 	}
 	private void FixedUpdate()
 	{
+		// Knockback for LaunchBackwards
+		if (knockBackTimer > 0f)
+		{
+			knockBackTimer -= Time.deltaTime;
+			return;
+		}
 		// Running Movement
 		if (IsGrounded())
 		{
@@ -71,7 +82,14 @@ public class PlayerMovement : MonoBehaviour
 			}
 		}
 		anim.SetBool("isJumping", !IsGrounded());
-		rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+		if (slowedTimer > 0f)
+		{
+			rb.linearVelocity = new Vector2(moveInput.x * slowedMoveSpeed, rb.linearVelocity.y);
+			slowedTimer -= Time.deltaTime;
+		} else
+		{
+			rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+		}
 		// Facing Direction
 		if ((moveInput.x < 0 && isFacingRight) || (moveInput.x > 0 && !isFacingRight))
 		{
@@ -104,5 +122,15 @@ public class PlayerMovement : MonoBehaviour
 		Vector3 localScale = transform.localScale;
 		localScale.x *= -1f;
 		transform.localScale = localScale;
+	}
+	public void LaunchBackwards(float launchBack, float launchHeight, float launchPoopIncrease)
+	{
+		knockBackTimer = knockBackDuration;
+		rb.linearVelocity = new Vector2(launchBack, launchHeight);
+		pb.UpdateProgress(launchPoopIncrease);
+	}
+	public void SlowMovement()
+	{
+		slowedTimer = slowedDuration;
 	}
 }

@@ -16,20 +16,24 @@ public class BushMovement : MonoBehaviour
 	} 
 	private void OnTriggerEnter2D(Collider2D collision)
 	{
-		if (pm != null)
+		if (collision.gameObject.CompareTag("Player"))
 		{
-			pm.moveSpeed = 2f;
-			pm.jumpForce = 4f;
+			if (pm != null)
+			{
+				pm.moveSpeed = 2f;
+				pm.jumpForce = 4f;
+			}
 		}
-		
 	}
 	private void OnTriggerExit2D(Collider2D collision)
 	{
-		if (pm != null)
+		if (collision.gameObject.CompareTag("Player"))
 		{
-			pm.moveSpeed = old_move_val;
-			pm.jumpForce = old_jump_val;
+			if (pm != null)
+			{
+				pm.moveSpeed = old_move_val;
+				pm.jumpForce = old_jump_val;
+			}
 		}
-		
 	}
 }
