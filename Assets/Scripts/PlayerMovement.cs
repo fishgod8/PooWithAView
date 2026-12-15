@@ -1,4 +1,6 @@
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
@@ -15,10 +17,11 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField] private ProgressBar pb;
 	[SerializeField] private LevelManager lm;
 	[SerializeField] private SoundEffectScript se;
+	[SerializeField] private Difficulty diff;
 	private Animator anim;
 	public float jumpForce {get; set;} = 9f;
 	public float moveSpeed {get; set;} = 6f;
-	public float increment {get; set;} = 0.000001f;
+	public float increment {get; set;} = 0.00001f;
 	private float knockBackDuration = 0.25f;
 	private float knockBackTimer = 0f;
 	private float slowedMoveSpeed = 1f;
@@ -30,6 +33,21 @@ public class PlayerMovement : MonoBehaviour
 		anim = GetComponent<Animator>();
 		rb = GetComponent<Rigidbody2D>();
 		controls = new InputSystem_Actions();
+		if (diff != null)
+		{
+			switch (diff.currDifficulty)
+			{
+				case Difficulty.Option.Easy:
+					increment = 0.000001f;
+					break;
+				case Difficulty.Option.Medium:
+					increment = 0.00001f;
+					break;
+				case Difficulty.Option.Hard:
+					increment = 0.0001f;
+					break;
+			}
+		}
 	}
 	private void OnEnable()
 	{
