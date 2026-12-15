@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 5838711072310380362}
   - component: {fileID: 1968697646344923394}
   - component: {fileID: 4846790012613904355}
-  - component: {fileID: 4673404044083586135}
   - component: {fileID: 8857819738844291326}
   - component: {fileID: 3504332112634765922}
   m_Layer: 0
@@ -147,52 +146,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &4673404044083586135
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946725148336885580}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.12, y: 0.26}
-    newSize: {x: 0.12, y: 0.26}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.12, y: 0.26}
-  m_EdgeRadius: 0
 --- !u!70 &8857819738844291326
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -247,6 +200,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   stage: 0
+  pb: {fileID: 0}
+  lm: {fileID: 0}
+  se: {fileID: 0}
 --- !u!1 &5479702462655401780
 GameObject:
   m_ObjectHideFlags: 0

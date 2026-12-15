@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     private InputSystem_Actions controls;
 	private Rigidbody2D rb;
 	private Vector2 moveInput;
+	[SerializeField] private WaterMovement wm;
 	[SerializeField] private Transform groundCheckPoint;
     [SerializeField] private LayerMask groundLayer;
 	[SerializeField] private int stage = 0;
@@ -15,8 +16,9 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField] private LevelManager lm;
 	[SerializeField] private SoundEffectScript se;
 	private Animator anim;
-	public float jumpForce {get; set;} = 10f;
+	public float jumpForce {get; set;} = 9f;
 	public float moveSpeed {get; set;} = 6f;
+	public float increment {get; set;} = 0.000001f;
 	private bool isFacingRight = true;
 	private void Awake()
 	{
@@ -48,10 +50,10 @@ public class PlayerMovement : MonoBehaviour
 	}
 	private void OnJump(InputAction.CallbackContext context)
 	{
-		if (IsGrounded())
+		if (IsGrounded() || wm.inWater)
 		{
 			rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-			lm.UpdateIncrement(2);
+			lm.UpdateIncrement(lm.pb_increment + increment, false);
 			se.PlayFartSound();
 		}
 	}
@@ -86,10 +88,12 @@ public class PlayerMovement : MonoBehaviour
 		} else if (curr_progress >= 0.33f && curr_progress < 0.66f)
 		{
 			stage = 1;
+			moveSpeed = 4f;
 			changed = stage == old_stage ? false : true;
 		} else
 		{
 			stage = 2;
+			moveSpeed = 2f;
 			changed = stage == old_stage ? false : true;
 		}
 		if (changed) anim.SetInteger("stageNum", stage);

@@ -14,8 +14,6 @@ public class FakeBathroom : MonoBehaviour
 	{
 		if (text != null)
 		{
-			Debug.Log("We got here!");
-			Debug.Log(text.enabled);
 			text.enabled = true;
 		}
 		

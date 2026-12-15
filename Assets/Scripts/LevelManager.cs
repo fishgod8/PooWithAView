@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private ProgressBar pb;
-	[SerializeField] private float pb_increment = 0.0001f;
+	public float pb_increment {get; set;} = 0.0001f;
 	private void Awake()
 	{
 		pb.SetProgress(0);
@@ -26,10 +26,6 @@ public class LevelManager : MonoBehaviour
 	// else just substitute val
 	public void UpdateIncrement(float val, bool multi = true)
 	{
-		pb_increment = multi ? val * GetIncrement() : val;
-	}
-	public float GetIncrement()
-	{
-		return pb_increment;
+		pb_increment = multi ? val * pb_increment : val;
 	}
 }
