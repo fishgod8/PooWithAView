@@ -17,12 +17,12 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField] private ProgressBar pb;
 	[SerializeField] private LevelManager lm;
 	[SerializeField] private SoundEffectScript se;
-	[SerializeField] private Difficulty diff;
+	private Difficulty diff;
 	private Animator anim;
 	public float jumpForce {get; set;} = 9f;
 	public float moveSpeed {get; set;} = 6f;
 	public float increment {get; set;} = 0.00001f;
-	private float knockBackDuration = 0.25f;
+	private float knockBackDuration = 1f;
 	private float knockBackTimer = 0f;
 	private float slowedMoveSpeed = 1f;
 	private float slowedTimer = 0f;
@@ -32,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
 	{
 		anim = GetComponent<Animator>();
 		rb = GetComponent<Rigidbody2D>();
+		diff = FindAnyObjectByType<Difficulty>();
 		controls = new InputSystem_Actions();
 		if (diff != null)
 		{
@@ -41,10 +42,10 @@ public class PlayerMovement : MonoBehaviour
 					increment = 0.000001f;
 					break;
 				case Difficulty.Option.Medium:
-					increment = 0.00001f;
+					increment = 0.000005f;
 					break;
 				case Difficulty.Option.Hard:
-					increment = 0.0001f;
+					increment = 0.000012f;
 					break;
 			}
 		}

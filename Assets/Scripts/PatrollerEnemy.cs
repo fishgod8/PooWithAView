@@ -10,10 +10,10 @@ public class PatrollerEnemy : MonoBehaviour
 	private enum Animal {Cow, Sheep, Pig}
 	[SerializeField] private Animal currAnimal = Animal.Cow;
 	// cow specs
-	private float cowMoveSpeed = 1f;
-	private float cowChaseSpeed = 2f;
-	private float cowLaunchBack = -20f;
-	private float cowLaunchHeight = 6f;
+	[SerializeField] private float cowMoveSpeed = 1f;
+	[SerializeField] private float cowChaseSpeed = 2f;
+	[SerializeField] private float cowLaunchBack = -20f;
+	[SerializeField] private float cowLaunchHeight = 6f;
 	private float cowLaunchPoopIncrease = 0.05f;
 	[SerializeField] private AudioSource cowSource;
 	[SerializeField] private AudioClip cowClip;

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2982202074198456606}
   - component: {fileID: 5271977722574918460}
   - component: {fileID: 2900460442773397539}
-  - component: {fileID: 5801879761718221235}
+  - component: {fileID: 7792527984532660681}
   m_Layer: 0
   m_Name: PigEnemy
   m_TagString: Untagged
@@ -176,8 +176,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
---- !u!61 &5801879761718221235
-BoxCollider2D:
+--- !u!70 &7792527984532660681
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -210,18 +210,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.25, y: 0.17}
-    newSize: {x: 0.25, y: 0.17}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.25, y: 0.17}
-  m_EdgeRadius: 0
+  m_Offset: {x: -0.0049573453, y: -0.001982638}
+  m_Size: {x: 0.26543882, y: 0.15637499}
+  m_Direction: 1
 --- !u!1 &5702873640833632183
 GameObject:
   m_ObjectHideFlags: 0

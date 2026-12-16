@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3850722481872692143}
   - component: {fileID: 4560180098863159275}
   - component: {fileID: 3014916135341002830}
-  - component: {fileID: 3295320624012815094}
+  - component: {fileID: 7020355625631118195}
   m_Layer: 0
   m_Name: CowEnemy
   m_TagString: Untagged
@@ -176,8 +176,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &3295320624012815094
-BoxCollider2D:
+--- !u!70 &7020355625631118195
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -210,18 +210,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.94, y: 0.58}
-    newSize: {x: 0.94, y: 0.58}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.94, y: 0.58}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0.06614154, y: -0.000000007884685}
+  m_Size: {x: 0.8077212, y: 0.58000547}
+  m_Direction: 1
 --- !u!1 &9194257507518313888
 GameObject:
   m_ObjectHideFlags: 0
