@@ -3,8 +3,13 @@ using UnityEngine.UI;
 
 public class SoundEffectScript : MonoBehaviour
 {
-	public AudioSource audioSource;
-    public AudioClip clickSound;
+	public AudioSource fartAudioSource;
+    public AudioClip fartClickSound;
+	[SerializeField] private AudioClip goosePoopStep;
+	private float goosePoopStepDuration = 0.5f;
+	// [SerializeField] private AudioSource reliefAudioSource;
+	// [SerializeField] private AudioClip reliefClip;
+
 	public float duration = 1.0f;
 
     void Start()
@@ -18,14 +23,30 @@ public class SoundEffectScript : MonoBehaviour
         }
     }
 
-    public void PlayFartSound()
+    public void PlaySound(AudioSource source, AudioClip clip)
     {
-        if (audioSource != null && clickSound != null)
+        if (source != null && clip != null)
         {
-			int startTime = Random.Range(0, 10);
-			audioSource.time = (float)startTime;
-            audioSource.Play();
-			audioSource.SetScheduledEndTime(AudioSettings.dspTime + duration);
+			if (clip == fartClickSound)
+			{
+				int startTime = Random.Range(0, 10);
+				source.time = (float)startTime;
+			} else if (clip == goosePoopStep)
+			{
+				source.time = 2;
+			}
+			source.clip = clip;
+			source.Play();
+			if (clip == fartClickSound) source.SetScheduledEndTime(AudioSettings.dspTime + duration);
+			if (clip == goosePoopStep) source.SetScheduledEndTime(AudioSettings.dspTime + goosePoopStepDuration);
         }
     }
+	public void PlayFartSound()
+	{
+		PlaySound(fartAudioSource, fartClickSound);
+	} 
+	// public void PlayReliefSound()
+	// {
+	// 	PlaySound(reliefAudioSource, reliefClip);
+	// }
 }
